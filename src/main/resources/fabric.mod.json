@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "lexyclient",
+  "version": "${version}",
+  "name": "Lexy Client",
+  "description": "An original PvP HUD and visual customization client for Minecraft.",
+  "authors": ["Lexy Client"],
+  "license": "All-Rights-Reserved",
+  "environment": "client",
+  "entrypoints": { "client": ["dev.lexy.client.LexyClient"] },
+  "depends": {
+    "fabricloader": ">=0.15.0",
+    "minecraft": "~1.20.1",
+    "java": ">=17",
+    "fabric-api": "*"
+  }
+}
