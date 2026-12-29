@@ -56,7 +56,7 @@ public final class LexyScreen extends Screen {
     private static Text label(String n,boolean v){return Text.literal(n+"   "+(v?"ON":"OFF"));}
 
     @Override public void render(DrawContext d,int mx,int my,float delta) {
-        renderBackground(d);
+        renderBackground(d,mx,my,delta);
         d.fillGradient(left,top,left+500,top+340,0xF009101B,0xF0131D2B);
         d.fill(left,top,left+500,top+3,0xFFFF4562);
         d.fill(left+250,top,left+500,top+3,0xFF55A5FF);
@@ -66,7 +66,7 @@ public final class LexyScreen extends Screen {
         d.fill(left+136,top+66,left+488,top+286,0x771A2635);
         d.drawText(textRenderer,"LEXY",left+18,top+17,0xFFFFFFFF,false);
         d.drawText(textRenderer,"CLIENT",left+52,top+17,0xFFFF526A,false);
-        d.drawText(textRenderer,"PVP CLIENT  /  1.20.1",left+18,top+34,0xFF93A4BA,false);
+        d.drawText(textRenderer,"PVP CLIENT  /  1.21",left+18,top+34,0xFF93A4BA,false);
         d.drawText(textRenderer,"WORKSPACE",left+24,top+72,0xFF7F91A8,false);
         d.drawText(textRenderer,page==0?"WELCOME BACK":"HUD & WIDGETS",left+154,top+72,0xFFFF526A,false);
         if(page==0) {
