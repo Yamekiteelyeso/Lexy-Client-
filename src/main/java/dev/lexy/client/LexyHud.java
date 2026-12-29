@@ -30,7 +30,7 @@ public final class LexyHud {
         case PING->LexyClient.CONFIG.pingY;case KEYSTROKES->LexyClient.CONFIG.keysY;case ARMOR->LexyClient.CONFIG.armorY;
         case CPS->LexyClient.CONFIG.cpsY;case SUPPLIES->LexyClient.CONFIG.suppliesY;};}
     public static int width(Widget w){return switch(w){case FPS->132;case COORDINATES->166;case PING->122;
-        case KEYSTROKES->112;case ARMOR->166;case CPS->132;case SUPPLIES->190;};}
+        case KEYSTROKES->112;case ARMOR->166;case CPS->132;case SUPPLIES->250;};}
     public static int height(Widget w){return switch(w){case KEYSTROKES->82;case SUPPLIES->46;default->38;};}
     public static void move(Widget w,int x,int y){switch(w){
         case FPS->{LexyClient.CONFIG.fpsX=x;LexyClient.CONFIG.fpsY=y;}
@@ -100,6 +100,7 @@ public final class LexyHud {
         supply(mc,d,Items.ENDER_PEARL,"PEARL",preview?16:count(mc,Items.ENDER_PEARL),10);
         supply(mc,d,Items.GOLDEN_APPLE,"GAPPLE",preview?4:count(mc,Items.GOLDEN_APPLE),72);
         supply(mc,d,Items.OBSIDIAN,"OBS",preview?32:count(mc,Items.OBSIDIAN),134);
+        supply(mc,d,Items.TOTEM_OF_UNDYING,"TOTEM",preview?2:count(mc,Items.TOTEM_OF_UNDYING),196);
     }
     private static void supply(MinecraftClient mc,DrawContext d,Item item,String label,int count,int x){
         d.drawItem(new ItemStack(item),x,21);d.drawText(mc.textRenderer,label,x+18,21,MUTED,false);
