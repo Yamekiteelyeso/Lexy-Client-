@@ -19,7 +19,7 @@ public final class LexyHudEditorScreen extends Screen {
     private void scale(float v){LexyClient.CONFIG.hudScale=Math.max(.75f,Math.min(1.35f,LexyClient.CONFIG.hudScale+v));
         LexyClient.CONFIG.save();client.setScreen(new LexyHudEditorScreen());}
     @Override public void render(DrawContext d,int mx,int my,float delta){
-        renderBackground(d);d.fill(0,0,width,3,0xFFFF4562);d.fill(width/2,0,width,3,0xFF55A5FF);
+        renderBackground(d,mx,my,delta);d.fill(0,0,width,3,0xFFFF4562);d.fill(width/2,0,width,3,0xFF55A5FF);
         d.drawText(textRenderer,"LEXY HUD STUDIO",14,14,0xFFFFFFFF,false);
         d.drawText(textRenderer,"DRAG WIDGETS TO MOVE THEM  /  SETTINGS SAVE AUTOMATICALLY",14,28,0xFF9BAAC0,false);
         LexyHud.render(client,d,true);
