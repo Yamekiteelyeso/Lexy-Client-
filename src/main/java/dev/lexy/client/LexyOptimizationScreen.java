@@ -46,7 +46,7 @@ public final class LexyOptimizationScreen extends Screen {
     private void changeRender(int d){var o=client.options;o.getViewDistance().setValue(Math.max(2,Math.min(32,o.getViewDistance().getValue()+d)));o.write();}
     private void changeSimulation(int d){var o=client.options;o.getSimulationDistance().setValue(Math.max(5,Math.min(32,o.getSimulationDistance().getValue()+d)));o.write();}
     @Override public void render(DrawContext d,int mx,int my,float delta){
-        renderBackground(d);
+        renderBackground(d,mx,my,delta);
         d.fillGradient(left,top,left+480,top+330,0xF009101B,0xF0131D2B);
         d.fill(left,top,left+480,top+3,0xFFFF4562);d.fill(left+240,top,left+480,top+3,0xFF55A5FF);
         d.fill(left+16,top+64,left+464,top+260,0x771A2635);
