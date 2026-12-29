@@ -8,6 +8,7 @@
   "license": "All-Rights-Reserved",
   "environment": "client",
   "entrypoints": { "client": ["dev.lexy.client.LexyClient"] },
+  "mixins": ["lexyclient.mixins.json"],
   "depends": {
     "fabricloader": ">=0.15.0",
     "minecraft": "~1.20.1",
