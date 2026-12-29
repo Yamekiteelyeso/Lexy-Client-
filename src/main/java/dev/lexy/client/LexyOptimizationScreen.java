@@ -1,6 +1,5 @@
 package dev.lexy.client;
 
-import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.gui.DrawContext;
 import net.minecraft.client.gui.screen.Screen;
 import net.minecraft.client.gui.widget.ButtonWidget;
@@ -8,57 +7,40 @@ import net.minecraft.client.option.ParticlesMode;
 import net.minecraft.text.Text;
 
 public final class LexyOptimizationScreen extends Screen {
-    private int left,top;
-    public LexyOptimizationScreen(){super(Text.literal("Lexy Client - Optimization"));}
+    private int left,top,w,h;
+    public LexyOptimizationScreen(){super(Text.literal("Lexy - Performance"));}
     @Override protected void init(){
-        left=(width-480)/2;top=(height-330)/2;
-        int x=left+190,y=top+92,w=270;
-        addDrawableChild(ButtonWidget.builder(Text.literal("Performance preset"),b->{applyPerformance();clearAndInit();})
-            .dimensions(x,y,w,23).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Balanced preset"),b->{applyBalanced();clearAndInit();})
-            .dimensions(x,y+29,w,23).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Render distance  −"),b->{changeRender(-2);clearAndInit();})
-            .dimensions(x,y+72,132,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Render distance  +"),b->{changeRender(2);clearAndInit();})
-            .dimensions(x+138,y+72,132,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Simulation  −"),b->{changeSimulation(-1);clearAndInit();})
-            .dimensions(x,y+100,132,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Simulation  +"),b->{changeSimulation(1);clearAndInit();})
-            .dimensions(x+138,y+100,132,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Toggle particles: "+particleLabel()),b->{
-            var o=client.options;o.getParticles().setValue(o.getParticles().getValue()==ParticlesMode.MINIMAL?ParticlesMode.ALL:ParticlesMode.MINIMAL);o.write();clearAndInit();
-        }).dimensions(x,y+142,w,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Entity shadows: "+(client.options.getEntityShadows().getValue()?"ON":"OFF")),b->{
-            var o=client.options;o.getEntityShadows().setValue(!o.getEntityShadows().getValue());o.write();clearAndInit();
-        }).dimensions(x,y+170,w,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Back to Lexy menu"),b->client.setScreen(new LexyScreen()))
-            .dimensions(left+330,top+280,130,22).build());
+        w=Math.min(400,width-24);h=Math.min(270,height-24);left=(width-w)/2;top=(height-h)/2;
+        int x=left+150,y=top+72,cw=w-170;
+        button("Performance",x,y,cw,19,()->{apply(true);clearAndInit();});
+        button("Balanced",x,y+24,cw,19,()->{apply(false);clearAndInit();});
+        button("Render distance  −",x,y+58,(cw-5)/2,19,()->{changeRender(-2);clearAndInit();});
+        button("Render distance  +",x+(cw+5)/2,y+58,(cw-5)/2,19,()->{changeRender(2);clearAndInit();});
+        button("Simulation  −",x,y+82,(cw-5)/2,19,()->{changeSimulation(-1);clearAndInit();});
+        button("Simulation  +",x+(cw+5)/2,y+82,(cw-5)/2,19,()->{changeSimulation(1);clearAndInit();});
+        button("Particles: "+particleLabel(),x,y+116,cw,19,()->{
+            var p=client.options.getParticles();p.setValue(p.getValue()==ParticlesMode.MINIMAL?ParticlesMode.ALL:ParticlesMode.MINIMAL);client.options.write();clearAndInit();
+        });
+        button("Entity shadows: "+(client.options.getEntityShadows().getValue()?"ON":"OFF"),x,y+140,cw,19,()->{
+            var s=client.options.getEntityShadows();s.setValue(!s.getValue());client.options.write();clearAndInit();
+        });
+        button("Back",left+w-72,top+h-27,60,18,()->client.setScreen(new LexyScreen()));
     }
+    private void button(String s,int x,int y,int w,int h,Runnable r){addDrawableChild(ButtonWidget.builder(Text.literal(s),b->r.run()).dimensions(x,y,w,h).build());}
     private String particleLabel(){return client.options.getParticles().getValue()==ParticlesMode.MINIMAL?"MINIMAL":"ALL";}
-    private void applyPerformance(){
-        var o=client.options;o.getViewDistance().setValue(8);o.getSimulationDistance().setValue(5);
-        o.getParticles().setValue(ParticlesMode.MINIMAL);o.getEntityShadows().setValue(false);o.write();
-    }
-    private void applyBalanced(){
-        var o=client.options;o.getViewDistance().setValue(12);o.getSimulationDistance().setValue(8);
-        o.getParticles().setValue(ParticlesMode.ALL);o.getEntityShadows().setValue(true);o.write();
-    }
-    private void changeRender(int d){var o=client.options;o.getViewDistance().setValue(Math.max(2,Math.min(32,o.getViewDistance().getValue()+d)));o.write();}
-    private void changeSimulation(int d){var o=client.options;o.getSimulationDistance().setValue(Math.max(5,Math.min(32,o.getSimulationDistance().getValue()+d)));o.write();}
+    private void apply(boolean fast){var o=client.options;o.getViewDistance().setValue(fast?8:12);o.getSimulationDistance().setValue(fast?5:8);
+        o.getParticles().setValue(fast?ParticlesMode.MINIMAL:ParticlesMode.ALL);o.getEntityShadows().setValue(!fast);o.write();}
+    private void changeRender(int v){var o=client.options;o.getViewDistance().setValue(Math.max(2,Math.min(32,o.getViewDistance().getValue()+v)));o.write();}
+    private void changeSimulation(int v){var o=client.options;o.getSimulationDistance().setValue(Math.max(5,Math.min(32,o.getSimulationDistance().getValue()+v)));o.write();}
     @Override public void render(DrawContext d,int mx,int my,float delta){
-        renderBackground(d,mx,my,delta);
-        d.fillGradient(left,top,left+480,top+330,0xF009101B,0xF0131D2B);
-        d.fill(left,top,left+480,top+3,0xFFFF4562);d.fill(left+240,top,left+480,top+3,0xFF55A5FF);
-        d.fill(left+16,top+64,left+464,top+260,0x771A2635);
-        d.fill(left+16,top+64,left+18,top+260,0xFF55A5FF);
-        d.drawText(textRenderer,"LEXY  /  OPTIMIZATION",left+20,top+18,0xFFFFFFFF,false);
-        d.drawText(textRenderer,"LIGHTER SETTINGS. MORE ROOM FOR GAMEPLAY.",left+20,top+37,0xFF91A3B9,false);
-        d.drawText(textRenderer,"QUICK PRESETS",left+30,top+80,0xFFFF526A,false);
-        d.drawText(textRenderer,"Performance lowers visual load. Balanced restores",left+30,top+193,0xFF9EADC0,false);
-        d.drawText(textRenderer,"higher visual settings. Changes save to Minecraft.",left+30,top+206,0xFF9EADC0,false);
-        d.drawText(textRenderer,"CURRENT SETTINGS",left+30,top+230,0xFF55A5FF,false);
-        d.drawText(textRenderer,"Render "+client.options.getViewDistance().getValue()+" chunks  ·  Simulation "+client.options.getSimulationDistance().getValue(),
-            left+30,top+245,0xFFEAF0F7,false);
+        renderBackground(d,mx,my,delta);d.fillGradient(left,top,left+w,top+h,0xF00B1019,0xF0131C29);
+        d.fill(left,top,left+w,top+2,0xFFFF526A);d.fill(left+w/2,top,left+w,top+2,0xFF59A9FF);
+        d.fill(left+12,top+48,left+w-12,top+h-38,0x441D2A3B);
+        d.drawText(textRenderer,"LEXY  /  PERFORMANCE",left+16,top+15,0xFFF2F5FA,false);
+        d.drawText(textRenderer,"LOWER VISUAL LOAD, KEEP CONTROL.",left+16,top+30,0xFF8496AC,false);
+        d.drawText(textRenderer,"PRESETS",left+20,top+62,0xFFFF526A,false);
+        d.drawText(textRenderer,"Render  "+client.options.getViewDistance().getValue()+" chunks",left+20,top+190,0xFFEAF0F7,false);
+        d.drawText(textRenderer,"Simulation  "+client.options.getSimulationDistance().getValue()+" chunks",left+20,top+204,0xFF9EADC0,false);
         super.render(d,mx,my,delta);
     }
     @Override public boolean shouldPause(){return false;}
