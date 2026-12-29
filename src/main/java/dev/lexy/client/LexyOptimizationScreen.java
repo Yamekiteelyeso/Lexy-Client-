@@ -26,25 +26,25 @@ public final class LexyOptimizationScreen extends Screen {
         addDrawableChild(ButtonWidget.builder(Text.literal("Simulation  +"),b->{changeSimulation(1);clearAndInit();})
             .dimensions(x+138,y+100,132,22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Toggle particles: "+particleLabel()),b->{
-            var o=client.options;o.setParticles(o.getParticles()==ParticlesMode.MINIMAL?ParticlesMode.ALL:ParticlesMode.MINIMAL);o.write();clearAndInit();
+            var o=client.options;o.getParticles().setValue(o.getParticles().getValue()==ParticlesMode.MINIMAL?ParticlesMode.ALL:ParticlesMode.MINIMAL);o.write();clearAndInit();
         }).dimensions(x,y+142,w,22).build());
-        addDrawableChild(ButtonWidget.builder(Text.literal("Entity shadows: "+(client.options.getEntityShadows()?"ON":"OFF")),b->{
-            var o=client.options;o.setEntityShadows(!o.getEntityShadows());o.write();clearAndInit();
+        addDrawableChild(ButtonWidget.builder(Text.literal("Entity shadows: "+(client.options.getEntityShadows().getValue()?"ON":"OFF")),b->{
+            var o=client.options;o.getEntityShadows().setValue(!o.getEntityShadows().getValue());o.write();clearAndInit();
         }).dimensions(x,y+170,w,22).build());
         addDrawableChild(ButtonWidget.builder(Text.literal("Back to Lexy menu"),b->client.setScreen(new LexyScreen()))
             .dimensions(left+330,top+280,130,22).build());
     }
-    private String particleLabel(){return client.options.getParticles()==ParticlesMode.MINIMAL?"MINIMAL":"ALL";}
+    private String particleLabel(){return client.options.getParticles().getValue()==ParticlesMode.MINIMAL?"MINIMAL":"ALL";}
     private void applyPerformance(){
-        var o=client.options;o.setViewDistance(8);o.setSimulationDistance(5);
-        o.setParticles(ParticlesMode.MINIMAL);o.setEntityShadows(false);o.write();
+        var o=client.options;o.getViewDistance().setValue(8);o.getSimulationDistance().setValue(5);
+        o.getParticles().setValue(ParticlesMode.MINIMAL);o.getEntityShadows().setValue(false);o.write();
     }
     private void applyBalanced(){
-        var o=client.options;o.setViewDistance(12);o.setSimulationDistance(8);
-        o.setParticles(ParticlesMode.ALL);o.setEntityShadows(true);o.write();
+        var o=client.options;o.getViewDistance().setValue(12);o.getSimulationDistance().setValue(8);
+        o.getParticles().setValue(ParticlesMode.ALL);o.getEntityShadows().setValue(true);o.write();
     }
-    private void changeRender(int d){var o=client.options;o.setViewDistance(Math.max(2,Math.min(32,o.getViewDistance()+d)));o.write();}
-    private void changeSimulation(int d){var o=client.options;o.setSimulationDistance(Math.max(5,Math.min(32,o.getSimulationDistance()+d)));o.write();}
+    private void changeRender(int d){var o=client.options;o.getViewDistance().setValue(Math.max(2,Math.min(32,o.getViewDistance().getValue()+d)));o.write();}
+    private void changeSimulation(int d){var o=client.options;o.getSimulationDistance().setValue(Math.max(5,Math.min(32,o.getSimulationDistance().getValue()+d)));o.write();}
     @Override public void render(DrawContext d,int mx,int my,float delta){
         renderBackground(d);
         d.fillGradient(left,top,left+480,top+330,0xF009101B,0xF0131D2B);
@@ -57,7 +57,7 @@ public final class LexyOptimizationScreen extends Screen {
         d.drawText(textRenderer,"Performance lowers visual load. Balanced restores",left+30,top+193,0xFF9EADC0,false);
         d.drawText(textRenderer,"higher visual settings. Changes save to Minecraft.",left+30,top+206,0xFF9EADC0,false);
         d.drawText(textRenderer,"CURRENT SETTINGS",left+30,top+230,0xFF55A5FF,false);
-        d.drawText(textRenderer,"Render "+client.options.getViewDistance()+" chunks  ·  Simulation "+client.options.getSimulationDistance(),
+        d.drawText(textRenderer,"Render "+client.options.getViewDistance().getValue()+" chunks  ·  Simulation "+client.options.getSimulationDistance().getValue(),
             left+30,top+245,0xFFEAF0F7,false);
         super.render(d,mx,my,delta);
     }
